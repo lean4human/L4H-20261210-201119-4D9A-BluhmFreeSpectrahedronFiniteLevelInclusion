@@ -24,6 +24,30 @@
           "value": "若答案为肯定，则验证所有矩阵尺寸上的包含关系，只需检验一个由矩阵束的变量数决定的尺寸。"
         }
       },
+      "review": {
+        "boundary_cases": "One variable gives test size one. The monic pencil has small nonzero feasible tuples at every positive size, so a zero dilation cannot satisfy the tested inclusion. Semidefinite boundary points and equality in subset inclusion are admitted.",
+        "correspondence": {
+          "conclusion": "Every positive matrix level of the pencil is included in the same level of the same dilated minimal matrix convex hull.",
+          "correspondence": "The real scalar and complex Hermitian matrix definitions implement the source pencils entrywise. The existential row representation and positive-size quantifiers implement the minimal hull and the graded inclusion respectively.",
+          "definitions": "Definition 2.4 specifies the monic pencil and scalar level, and Definition 2.1 with equation (8) and §2.2.4 gives the minimal matrix convex hull via normalized rows.",
+          "hypotheses": "The universal parameters are positive g and d, a real symmetric defining tuple, boundedness of its levels, and a common nonnegative real dilation. The sole size hypothesis is the inclusion at 2^(g−1).",
+          "reviewer": "site-review-pe_CIUe-t68QoyOb2MHv_ysUgJQCU635hji_B5bPN08",
+          "scope": "The proposition captures the first question as the positive implication subject to proof or disproof. The second question on pages 20–21 adds a free-simplex product and tests by the number of factors.",
+          "source_statement": "ArXiv:2512.17706v1, §3.3.1, page 20, Question 3.15, first question, asks whether testing inclusion at size 2^(g−1) yields the inclusion at all sizes."
+        },
+        "dependencies": "Source dependencies are §§2.1–2.2, equations (8), (16), and (17), and §3.3.1. The frozen file uses Mathlib matrix and positivity definitions and sets out its own proposition. Elaboration is for repository CI.",
+        "domains": "The coefficient field is real. The complex Hermitian test field follows the convention in Propositions 3.12–3.13. The scale is a nonnegative real dilation as in the surrounding optimization, and all dimensions are positive integers.",
+        "evidence": {
+          "audit_sha256": "3618f018e37d6fc119837f21f41c5bc346c856b1a51cb8cc730324a2f6957cbc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3b7c81566316373270820c2f6e9cfb0f88f6e2f3271f136dac853b142c85c9d9"
+        },
+        "nonvacuity": "The one-variable pencil with coefficient diag(1, −1) is bounded at every level. At dilation one it passes the size-one test because its scalar interval equals the first level of the minimal hull.",
+        "preparer": "site-publication-cbb8d1208ea4ecc3a57225995718f4be73618bb8",
+        "reviewer": "site-review-pe_CIUe-t68QoyOb2MHv_ysUgJQCU635hji_B5bPN08",
+        "source_sha256": "0d6843f81e5fc3715ca2dc3dea87e142419fd581ba0011fc8671a817e18e788c",
+        "target_digest": "02ebd3c57a67fb848ef4d32596d3dc25bb1503a5b94c46511fc0c65bdf491f96"
+      },
       "source": {
         "authors": [
           "Andreas Bluhm",
@@ -38,7 +62,7 @@
         "revision": "cbb8d1208ea4ecc3a57225995718f4be73618bb8",
         "sha256": "0d6843f81e5fc3715ca2dc3dea87e142419fd581ba0011fc8671a817e18e788c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "02ebd3c57a67fb848ef4d32596d3dc25bb1503a5b94c46511fc0c65bdf491f96"
     }
   }
