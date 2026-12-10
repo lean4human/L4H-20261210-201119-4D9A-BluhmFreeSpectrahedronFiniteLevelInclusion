@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-201119-4D9A-BluhmFreeSpectrahedronFiniteLevelInclusion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a nonnegative dilation factor $\\gamma$. Suppose the following inclusion holds at level $2^{g-1}$.\n$$\nD_A(2^{g-1})\\subseteq \\gamma W^{\\min}(C)(2^{g-1}).\n$$\nMust it then hold at every positive matrix size $n$ with the same factor $\\gamma$?\n$$\nD_A(n)\\subseteq \\gamma W^{\\min}(C)(n)\\qquad\\text{for every }n\\ge 1.\n$$",
+          "title": "Finite-level testing of free spectrahedral inclusion",
+          "value": "An affirmative answer would reduce an inclusion at all matrix sizes to a test at one size determined by the number of variables in the pencil."
+        },
+        "zh": {
+          "statement": "固定非负伸缩因子 $\\gamma$。假设在第 $2^{g-1}$ 层有\n$$\nD_A(2^{g-1})\\subseteq \\gamma W^{\\min}(C)(2^{g-1}).\n$$\n是否对每个正矩阵尺寸 $n$，同一个 $\\gamma$ 都满足下列包含关系？\n$$\nD_A(n)\\subseteq \\gamma W^{\\min}(C)(n)\\qquad\\text{对所有 }n\\ge 1.\n$$",
+          "title": "自由谱面体包含关系的有限层判定",
+          "value": "若答案为肯定，则验证所有矩阵尺寸上的包含关系，只需检验一个由矩阵束的变量数决定的尺寸。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andreas Bluhm",
+          "Eric Evert",
+          "Igor Klep",
+          "Victor Magron",
+          "Ion Nechita"
+        ],
+        "locator": "Section 3.3.1, page 20, Question 3.15, first question.",
+        "path": "README.md",
+        "prior_credit": "Bluhm, Evert, Klep, Magron, and Nechita posed the question and reported numerical evidence in Section 3.3.1. On page 21 they cite Passer, Shalit, and Solel, Theorem 6.6, for the matrix cube case.",
+        "revision": "cbb8d1208ea4ecc3a57225995718f4be73618bb8",
+        "sha256": "0d6843f81e5fc3715ca2dc3dea87e142419fd581ba0011fc8671a817e18e788c"
+      },
+      "state": "preparing",
+      "target_digest": "02ebd3c57a67fb848ef4d32596d3dc25bb1503a5b94c46511fc0c65bdf491f96"
+    }
+  }
 }
