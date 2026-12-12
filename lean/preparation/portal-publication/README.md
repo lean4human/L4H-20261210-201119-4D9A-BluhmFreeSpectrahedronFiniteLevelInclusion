@@ -37,3 +37,24 @@ The portal freezes the statement below and registers the exact [Lean target](../
     \qquad \sum_{k=1}^{m}V_k^*V_k=I_n,
     $$
     where $m\ge 1$, all $x^{(k)}$ belong to $C$, and $V_k\in\mathbb C^{1\times n}$. The scaled level $\gamma W^{\min}(C)(n)$ consists of the tuples $\gamma Y$ from this representation.
+
+## Source attribution
+
+Authors: Andreas Bluhm, Eric Evert, Igor Klep, Victor Magron, Ion Nechita
+
+Location: Section 3.3.1, page 20, Question 3.15, first question.
+
+Bluhm, Evert, Klep, Magron, and Nechita posed the question and reported numerical evidence in Section 3.3.1. On page 21 they cite Passer, Shalit, and Solel, Theorem 6.6, for the matrix cube case.
+
+Previous manuscript commit: `cbb8d1208ea4ecc3a57225995718f4be73618bb8`
+
+## 中文题面
+
+固定非负伸缩因子 $\gamma$。假设在第 $2^{g-1}$ 层有
+$$
+D_A(2^{g-1})\subseteq \gamma W^{\min}(C)(2^{g-1}).
+$$
+是否对每个正矩阵尺寸 $n$，同一个 $\gamma$ 都满足下列包含关系？
+$$
+D_A(n)\subseteq \gamma W^{\min}(C)(n)\qquad\text{对所有 }n\ge 1.
+$$

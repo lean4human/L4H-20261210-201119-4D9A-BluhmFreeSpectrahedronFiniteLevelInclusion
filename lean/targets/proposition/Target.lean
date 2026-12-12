@@ -15,7 +15,7 @@ noncomputable def bluhmMatrixLevel {g d : ℕ}
     Set (Fin g → BluhmSquareMatrix n ℂ) :=
   {X | (∀ i, (X i).IsHermitian) ∧
     ((1 : Matrix (Fin d × Fin n) (Fin d × Fin n) ℂ) -
-      ∑ i : Fin g, (fun (p q : Fin d × Fin n) =>
+      ∑ i : Fin g, Matrix.of (fun (p q : Fin d × Fin n) =>
         (A i p.1 q.1 : ℂ) * X i p.2 q.2)).PosSemidef}
 
 /-- One operator-norm bound for all coordinates at all positive matrix sizes. -/
