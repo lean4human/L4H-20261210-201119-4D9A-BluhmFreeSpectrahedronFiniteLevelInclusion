@@ -35,11 +35,11 @@
         "locator": "Section 3.3.1, page 20, Question 3.15, first question.",
         "path": "README.md",
         "prior_credit": "Bluhm, Evert, Klep, Magron, and Nechita posed the question and reported numerical evidence in Section 3.3.1. On page 21 they cite Passer, Shalit, and Solel, Theorem 6.6, for the matrix cube case.",
-        "revision": "cbb8d1208ea4ecc3a57225995718f4be73618bb8",
-        "sha256": "0d6843f81e5fc3715ca2dc3dea87e142419fd581ba0011fc8671a817e18e788c"
+        "revision": "46b161bdd7ba2091d45736f66bf06414b2533608",
+        "sha256": "d1c2156f5af740d4f148bc0fcd6bdcde1f863e7d4a602d786146c569efad0929"
       },
       "state": "preparing",
-      "target_digest": "02ebd3c57a67fb848ef4d32596d3dc25bb1503a5b94c46511fc0c65bdf491f96"
+      "target_digest": "7092742555cf52c4b4ac83ba25ba94aca9b6af95d0ca074fa7c38fd79aa6bf5c"
     }
   }
 }
