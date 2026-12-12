@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive natural-number dimensions admit size one and match the paper’s indexing. The tested size equals one when there is a single variable.",
+      "clause": "real-defining-pencil",
+      "conclusion": "These binders specify the class of real defining pencils for the conditional assertion, with boundedness explicitly imposed before the choice of dilation.",
+      "definitions": "Fin g indexes the coefficient tuple and BluhmSquareMatrix d ℝ is a square matrix over the reals indexed by Fin d on both axes.",
+      "dependencies": "Section 2.1 supplies the notation for real symmetric matrices. Definition 2.4 applies the shared matrix size to the entire tuple.",
+      "hypotheses": "The two positive natural-number conditions and the transpose identity on each real coefficient encode the stated positive dimensions and real symmetry.",
+      "nonvacuity": "For g = 1 and d = 2, the single coefficient diag(1, −1) gives the bounded matrix interval with scalar level [−1, 1].",
+      "quantifiers": "The proposition ranges over every positive variable count g and every positive coefficient size d, then over all length-g coefficient tuples of size d.",
+      "scope_and_credit": "The coefficient hypothesis is from the first part of Question 3.15 posed by Bluhm, Evert, Klep, Magron, and Nechita.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 each Hermitian coordinate is a real scalar and the tensor pencil reduces to the scalar pencil.",
+      "clause": "hermitian-matrix-level",
+      "conclusion": "Positive semidefiniteness of the identity minus the tensor sum is the same inequality as the tensor sum being at most the identity in Definition 2.4.",
+      "definitions": "At row p and column q of the product index set, the entry is A_i at p.1 and q.1 times X_i at p.2 and q.2. Matrix.of wraps those unchanged entries so their finite sum is a matrix.",
+      "dependencies": "Definition 2.4 specifies the pencil. Propositions 3.12 and 3.13 explicitly use complex levels while choosing a real symmetric defining tuple for the same cube.",
+      "hypotheses": "The coefficient tuple is real symmetric and coerces to complex coefficients. The test tuples consist of complex Hermitian n by n matrices.",
+      "nonvacuity": "The zero test tuple is Hermitian and its pencil is the identity, so it belongs to every positive level.",
+      "quantifiers": "At each given positive level n, membership ranges over length-g tuples and requires Hermitian symmetry at every coordinate.",
+      "scope_and_credit": "The matrix-level definition follows the authors’ complex setting in Section 3.3.1. The replacement repairs the matrix type inferred for the tensor sum in the failed CI run.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The norm bound includes eigenvalues at either endpoint and applies also at size one. The size quantifier begins at one.",
+      "clause": "uniform-boundedness",
+      "conclusion": "The Lean premise expresses exactly the single coordinate norm bound over the levels stated in the frozen assumptions.",
+      "definitions": "For Hermitian coordinates, positivity of the bound times identity plus and minus each coordinate confines its spectrum to the interval from the negative bound to the bound, equivalently bounding the operator norm.",
+      "dependencies": "The opening sentence of Question 3.15 assumes boundedness. Unit-vector compression of a feasible matrix tuple gives a scalar point, so a uniform scalar coordinate bound also supplies the same bound on all Hermitian levels.",
+      "hypotheses": "Boundedness is assumed for the pencil A under review and is carried as a premise before the dilation factor and the finite-level test.",
+      "nonvacuity": "The pencil with one coefficient diag(1, −1) has R = 1 at every size because its pencil is the direct sum of I − X and I + X.",
+      "quantifiers": "One nonnegative real bound R precedes the universal quantification over all positive sizes n, all feasible tuples X, and all coordinates i.",
+      "scope_and_credit": "This row implements the bounded-free-spectrahedron assumption in the five authors’ first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar level contains the origin and treats semidefinite boundary points with the weak inequality used in Definition 2.4.",
+      "clause": "scalar-level",
+      "conclusion": "The set bluhmScalarLevel A therefore supplies C = D_A(1), the input of the minimal matrix convex set in both inclusions.",
+      "definitions": "The scalar level is the real LMI with identity of size d and real scalar coefficients x_i multiplying the real matrices A_i.",
+      "dependencies": "Definition 2.4 identifies the first level as the spectrahedron of A, and §2.2.4 constructs the minimal matrix convex set from that first level.",
+      "hypotheses": "The same real symmetric coefficients define both pencils. Hermitian matrices of size one have real entries, and complexification preserves positivity of real symmetric matrices.",
+      "nonvacuity": "The scalar pencil at the origin is I_d. Positive d and continuity also give feasible scalar points in a neighborhood of zero.",
+      "quantifiers": "A scalar tuple has one real entry for each of the g coordinates. Membership requires a single semidefinite inequality for that tuple.",
+      "scope_and_credit": "The frozen real coordinate representation follows the authors’ scalar-level identification for their real defining pencil.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one, the squared absolute row entries form ordinary convex weights. At positive size, normalization forces a nonempty collection of rows.",
+      "clause": "minimal-matrix-convex-hull-and-dilation",
+      "conclusion": "The witness describes exactly the levelwise dilation of the matrix convex hull of C, as used on the right of the finite and all-level inclusions.",
+      "definitions": "The row Gram matrix has entries conjugate(v_p)v_q. The Gram matrices sum to I_n, and each output is γ times the sum of the Gram matrices weighted by the corresponding coordinates of the points.",
+      "dependencies": "Definition 2.1 and equation (8) yield the row representation at input size one. Section 2.2.4 identifies the minimal set with that matrix convex hull.",
+      "hypotheses": "All points in the combination belong to the same scalar level. A normalization equality enforces that the rows together give a matrix convex combination.",
+      "nonvacuity": "Choose all scalar points equal to the origin and use the standard coordinate rows of length n to obtain a normalized witness for the zero tuple.",
+      "quantifiers": "Each member has some positive finite count m, m points in C, and m complex rows of length n. A single choice of these data serves every coordinate.",
+      "scope_and_credit": "This is the minimal matrix convex set used in Question 3.15, formed from the authors’ definition of the matrix convex hull.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tested size is one for g = 1. At γ = 0 the right side contains only zero while sufficiently small nonzero scalar tuples lift to that level via scalar identity matrices.",
+      "clause": "finite-level-premise",
+      "conclusion": "This finite-level inclusion is the antecedent for the implication and supplies the same dilation factor used in the consequent.",
+      "definitions": "The right-hand graded family is evaluated at the same level as the left. The exponent is g minus one, with natural subtraction agreeing with integer subtraction under g > 0.",
+      "dependencies": "Question 3.15 gives the tested power of two. Section 2.2.3 defines graded inclusion. The derivation following Theorem 3.10 compares the objective with the dilation using a weak inequality, supporting ordinary subset inclusion.",
+      "hypotheses": "After boundedness, the only level comparison assumed is ordinary subset inclusion from the pencil level to the dilated minimal level at that size.",
+      "nonvacuity": "For the one-variable bounded interval pencil, γ = 1 gives equality at the tested scalar level, satisfying the weak inclusion premise.",
+      "quantifiers": "For every real γ with γ ≥ 0, the premise requires membership on the right for every feasible tuple at the single level 2^(g−1).",
+      "scope_and_credit": "The authors’ first question uses the number of variables g. Their second question uses the number M of free simplex factors under a further product premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The consequent includes size one, the tested size, and all larger sizes. Subset inclusion allows equality at any level.",
+      "clause": "all-level-consequent",
+      "conclusion": "It asks whether the level test entails subset inclusion of D_A(n) in γWmin(C)(n) at each positive n, with the same direction as the premise.",
+      "definitions": "The inclusion is levelwise in the sense of §2.2.3. Both appearances of the scaled family use C = D_A(1) and the common scalar factor γ.",
+      "dependencies": "Section 2.2.3 converts graded inclusion to levelwise inclusion. Definitions 2.1 and 2.4 specify the families whose inclusion the authors ask about.",
+      "hypotheses": "The conclusion keeps the dimension parameters, coefficient tuple, and dilation factor from the antecedent and uses the boundedness and tested-level inclusion already assumed.",
+      "nonvacuity": "The zero tuple is feasible at every level. In the bounded one-variable interval example at dilation one, spectral decomposition gives normalized rows with scalar weights in the interval for every Hermitian feasible matrix.",
+      "quantifiers": "The output ranges over every positive natural size n, with every tuple in the pencil level subject to the corresponding inclusion.",
+      "scope_and_credit": "This forward implication is the first question of Bluhm, Evert, Klep, Magron and Nechita. The cube result cited on page 21 concerns the sharp bound in that particular family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f0e9025ff25e66253dd657e6209752b3e24f782c75d2e21c0a8a29fb2f13fb6",
+  "repository": "lean4human/L4H-20261210-201119-4D9A-BluhmFreeSpectrahedronFiniteLevelInclusion",
+  "reviewer_operation": "site-review-uPpiFLwNTXGSLWhk8GjVSdCvWV1xPy8LuRd3vrUfLBE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and both public localizations express the complete first question in Section 3.3.1, page 20, of the fixed December 2025 preprint. The excerpts cover the real symmetric coefficient tuple, positive dimensions, complex Hermitian levels, positive semidefinite monic pencil, uniform boundedness, first-level identification, finite normalized complex row representation, common nonnegative dilation and forward implication. In Section 3.3, the equivalence with an objective value at most the dilation confirms that the inclusion permits equality. The authors separately pose the question with a Cartesian product of free simplices and its factor-count bound.",
+  "source_digest": "d1c2156f5af740d4f148bc0fcd6bdcde1f863e7d4a602d786146c569efad0929",
+  "target_id": "proposition"
+}

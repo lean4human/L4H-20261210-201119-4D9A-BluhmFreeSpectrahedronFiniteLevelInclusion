@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $g,d\\ge 1$ be integers and let $A=(A_1,\\ldots,A_g)$ be a tuple of real symmetric $d\\times d$ matrices.",
+      "id": "real-defining-pencil",
+      "lean_fragment": "  ∀ (g d : ℕ), 0 < g → 0 < d →\n    ∀ (A : Fin g → BluhmSquareMatrix d ℝ),\n      (∀ i, (A i).transpose = A i) →\n      bluhmMatrixBounded A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $g,d\\ge 1$ be integers and let $A=(A_1,\\ldots,A_g)$ be a tuple of real symmetric $d\\times d$ matrices. Define the level $D_A(n)$ of its free spectrahedron to consist of the tuples $X=(X_1,\\ldots,X_g)$ of complex Hermitian $n\\times n$ matrices satisfying\n$$\nI_{dn}-\\sum_{i=1}^{g} A_i\\otimes X_i\\succeq 0.\n$$",
+      "id": "hermitian-matrix-level",
+      "lean_fragment": "noncomputable def bluhmMatrixLevel {g d : ℕ}\n    (A : Fin g → BluhmSquareMatrix d ℝ) (n : ℕ) :\n    Set (Fin g → BluhmSquareMatrix n ℂ) :=\n  {X | (∀ i, (X i).IsHermitian) ∧\n    ((1 : Matrix (Fin d × Fin n) (Fin d × Fin n) ℂ) -\n      ∑ i : Fin g, Matrix.of (fun (p q : Fin d × Fin n) =>\n        (A i p.1 q.1 : ℂ) * X i p.2 q.2)).PosSemidef}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $D_A$ is bounded, so a single bound on the operator norms of the coordinates $X_i$ works for all levels.",
+      "id": "uniform-boundedness",
+      "lean_fragment": "def bluhmMatrixBounded {g d : ℕ} (A : Fin g → BluhmSquareMatrix d ℝ) : Prop :=\n  ∃ R : ℝ, 0 ≤ R ∧\n    ∀ (n : ℕ), 0 < n → ∀ X ∈ bluhmMatrixLevel A n, ∀ i : Fin g,\n      ((R : ℂ) • (1 : BluhmSquareMatrix n ℂ) - X i).PosSemidef ∧\n      ((R : ℂ) • (1 : BluhmSquareMatrix n ℂ) + X i).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Identify $C=D_A(1)$ with the set of $x\\in\\mathbb R^g$ such that $I_d-\\sum_{i=1}^g x_i A_i\\succeq 0$.",
+      "id": "scalar-level",
+      "lean_fragment": "noncomputable def bluhmScalarLevel {g d : ℕ}\n    (A : Fin g → BluhmSquareMatrix d ℝ) : Set (Fin g → ℝ) :=\n  {x | ((1 : BluhmSquareMatrix d ℝ) - ∑ i : Fin g, x i • A i).PosSemidef}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The level $W^{\\min}(C)(n)$ of the minimal matrix convex set over $C$ consists of tuples $Y$ with a finite representation\n$$\nY_i=\\sum_{k=1}^{m}x^{(k)}_i V_k^*V_k\\quad(1\\le i\\le g),\n\\qquad \\sum_{k=1}^{m}V_k^*V_k=I_n,\n$$\nwhere $m\\ge 1$, all $x^{(k)}$ belong to $C$, and $V_k\\in\\mathbb C^{1\\times n}$. The scaled level $\\gamma W^{\\min}(C)(n)$ consists of the tuples $\\gamma Y$ from this representation.",
+      "id": "minimal-matrix-convex-hull-and-dilation",
+      "lean_fragment": "noncomputable def bluhmRowGram {n : ℕ} (v : Fin n → ℂ) : BluhmSquareMatrix n ℂ :=\n  fun p q => star (v p) * v q\n\n/-- Definition 2.1 applied to a set at level one, followed by scalar dilation. -/\nnoncomputable def bluhmScaledMinimalLevel {g : ℕ}\n    (C : Set (Fin g → ℝ)) (γ : ℝ) (n : ℕ) :\n    Set (Fin g → BluhmSquareMatrix n ℂ) :=\n  {X | ∃ (m : ℕ) (x : Fin m → Fin g → ℝ) (v : Fin m → Fin n → ℂ),\n    0 < m ∧ (∀ k, x k ∈ C) ∧\n    (∑ k : Fin m, bluhmRowGram (v k)) = 1 ∧\n    ∀ i : Fin g,\n      X i = (γ : ℂ) • (∑ k : Fin m, (x k i : ℂ) • bluhmRowGram (v k))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix a nonnegative dilation factor $\\gamma$. Suppose the following inclusion holds at level $2^{g-1}$.\n$$\nD_A(2^{g-1})\\subseteq \\gamma W^{\\min}(C)(2^{g-1}).\n$$",
+      "id": "finite-level-premise",
+      "lean_fragment": "      ∀ γ : ℝ, 0 ≤ γ →\n        bluhmMatrixLevel A (2 ^ (g - 1)) ⊆\n          bluhmScaledMinimalLevel (bluhmScalarLevel A) γ (2 ^ (g - 1)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must it then hold at every positive matrix size $n$ with the same factor $\\gamma$?\n$$\nD_A(n)\\subseteq \\gamma W^{\\min}(C)(n)\\qquad\\text{for every }n\\ge 1.\n$$",
+      "id": "all-level-consequent",
+      "lean_fragment": "        ∀ n : ℕ, 0 < n →\n          bluhmMatrixLevel A n ⊆ bluhmScaledMinimalLevel (bluhmScalarLevel A) γ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-46b161bdd7ba2091d45736f66bf06414b2533608",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the forward implication for bounded free spectrahedra defined by real symmetric pencils and evaluated on complex Hermitian tuples. Both inclusions use the same nonnegative dilation of the minimal matrix convex hull of the scalar level.",
+      "credit": "Andreas Bluhm, Eric Evert, Igor Klep, Victor Magron, and Ion Nechita posed the first part of Question 3.15 on page 20 of their December 2025 preprint Inclusion constants for free spectrahedra with applications to quantum incompatibility. They report numerical evidence and cite Passer, Shalit, and Solel for the sharp level bound for matrix cubes.",
+      "motivation": "Matrix convex inclusion compares all positive matrix sizes. The first question asks whether a single size, two raised to the power given by the number of variables minus one, suffices to test that inclusion.",
+      "statement": "Fix a nonnegative dilation factor $\\gamma$. Suppose the following inclusion holds at level $2^{g-1}$.\n$$\nD_A(2^{g-1})\\subseteq \\gamma W^{\\min}(C)(2^{g-1}).\n$$\nMust it then hold at every positive matrix size $n$ with the same factor $\\gamma$?\n$$\nD_A(n)\\subseteq \\gamma W^{\\min}(C)(n)\\qquad\\text{for every }n\\ge 1.\n$$",
+      "title": "Finite-level testing of free spectrahedral inclusion"
+    },
+    "zh": {
+      "contribution": "Lean 命题表述实对称矩阵束所定义的有界自由谱面体在复厄米矩阵层上的正向蕴含。前提与结论均取标量层的最小矩阵凸包，并使用同一个非负伸缩因子。",
+      "credit": "Andreas Bluhm、Eric Evert、Igor Klep、Victor Magron 和 Ion Nechita 在二〇二五年十二月发表的预印本《自由谱面体的包含常数及其在量子不相容性中的应用》第 20 页问题 3.15 第一问中提出此问。他们报告了数值证据，并引用 Passer、Shalit 和 Solel 关于矩阵立方体最优检验层数的结果。",
+      "motivation": "矩阵凸集的包含关系涉及每个正矩阵尺寸。第一问询问只检验一个尺寸是否足够，这个尺寸是二的幂，指数为变量数减一。",
+      "statement": "固定非负伸缩因子 $\\gamma$。假设在第 $2^{g-1}$ 层有\n$$\nD_A(2^{g-1})\\subseteq \\gamma W^{\\min}(C)(2^{g-1}).\n$$\n是否对每个正矩阵尺寸 $n$，同一个 $\\gamma$ 都满足下列包含关系？\n$$\nD_A(n)\\subseteq \\gamma W^{\\min}(C)(n)\\qquad\\text{对所有 }n\\ge 1.\n$$",
+      "title": "自由谱面体包含关系的有限层判定"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-201119-4D9A-BluhmFreeSpectrahedronFiniteLevelInclusion",
+  "review_scope": {
+    "boundary_cases": "One variable gives test size one. The monic pencil has small nonzero feasible tuples at every positive size, so a zero dilation cannot satisfy the tested inclusion. Semidefinite boundary points and equality in subset inclusion are admitted.",
+    "correspondence": {
+      "conclusion": "Every positive matrix level of the pencil is included in the same level of the same dilated minimal matrix convex hull.",
+      "correspondence": "Matrix.of places the coefficient-times-test-matrix entries in the square matrix type. The resulting tensor sum, real scalar level, uniform norm bound and normalized complex row representations express the paper definitions.",
+      "definitions": "Definition 2.4 gives the monic tensor pencil. Definition 2.1, equation (8), and Section 2.2.4 give the minimal matrix convex hull via normalized complex rows from the scalar level.",
+      "hypotheses": "The statement quantifies positive variable count and coefficient size, a real symmetric defining tuple, boundedness of the graded pencil, and a fixed nonnegative real dilation. The assumed inclusion is at the single size specified in Question 3.15.",
+      "reviewer": "site-review-uPpiFLwNTXGSLWhk8GjVSdCvWV1xPy8LuRd3vrUfLBE",
+      "scope": "The first question is the proposed implication on general bounded pencils. The separately posed second question on pages 20 and 21 adds a free-simplex product and computes the test size from its factor count.",
+      "source_statement": "Section 3.3.1, page 20, Question 3.15, first question, asks whether inclusion at a single size implies inclusion at every size. The tested size is two raised to the power given by the number of variables minus one."
+    },
+    "dependencies": "The mathematical dependencies are the paper definitions of matrix convex hull, free spectrahedron, graded inclusion and minimal matrix convex set, with the dilation convention in Section 3.3. The frozen code imports Mathlib. The repository CI checks elaboration of the replacement.",
+    "domains": "The coefficients are real symmetric matrices of a common positive size. The tested tuples are complex Hermitian as in Propositions 3.12 and 3.13. The scalar level identifies size-one Hermitian entries with real numbers.",
+    "nonvacuity": "The one-variable pencil with coefficient diag(1, −1) is bounded at every level. At dilation one it passes the size-one test because its scalar interval equals the first level of the minimal hull.",
+    "preparer": "site-publication-46b161bdd7ba2091d45736f66bf06414b2533608",
+    "reviewer": "site-review-uPpiFLwNTXGSLWhk8GjVSdCvWV1xPy8LuRd3vrUfLBE",
+    "source_sha256": "d1c2156f5af740d4f148bc0fcd6bdcde1f863e7d4a602d786146c569efad0929",
+    "target_digest": "7092742555cf52c4b4ac83ba25ba94aca9b6af95d0ca074fa7c38fd79aa6bf5c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andreas Bluhm",
+      "Eric Evert",
+      "Igor Klep",
+      "Victor Magron",
+      "Ion Nechita"
+    ],
+    "locator": "Section 3.3.1, page 20, Question 3.15, first question.",
+    "path": "README.md",
+    "prior_credit": "Bluhm, Evert, Klep, Magron, and Nechita posed the question and reported numerical evidence in Section 3.3.1. On page 21 they cite Passer, Shalit, and Solel, Theorem 6.6, for the matrix cube case.",
+    "revision": "46b161bdd7ba2091d45736f66bf06414b2533608",
+    "sha256": "d1c2156f5af740d4f148bc0fcd6bdcde1f863e7d4a602d786146c569efad0929"
+  },
+  "source_digest": "d1c2156f5af740d4f148bc0fcd6bdcde1f863e7d4a602d786146c569efad0929",
+  "sources": {
+    "README.md": {
+      "sha256": "d1c2156f5af740d4f148bc0fcd6bdcde1f863e7d4a602d786146c569efad0929"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\nabbrev BluhmSquareMatrix (n : ℕ) (𝕜 : Type) := Matrix (Fin n) (Fin n) 𝕜\n\n/-- The first level of the monic pencil, written in real scalar coordinates. -/\nnoncomputable def bluhmScalarLevel {g d : ℕ}\n    (A : Fin g → BluhmSquareMatrix d ℝ) : Set (Fin g → ℝ) :=\n  {x | ((1 : BluhmSquareMatrix d ℝ) - ∑ i : Fin g, x i • A i).PosSemidef}\n\n/-- Definition 2.4 with a real defining pencil and complex Hermitian test matrices. -/\nnoncomputable def bluhmMatrixLevel {g d : ℕ}\n    (A : Fin g → BluhmSquareMatrix d ℝ) (n : ℕ) :\n    Set (Fin g → BluhmSquareMatrix n ℂ) :=\n  {X | (∀ i, (X i).IsHermitian) ∧\n    ((1 : Matrix (Fin d × Fin n) (Fin d × Fin n) ℂ) -\n      ∑ i : Fin g, Matrix.of (fun (p q : Fin d × Fin n) =>\n        (A i p.1 q.1 : ℂ) * X i p.2 q.2)).PosSemidef}\n\n/-- One operator-norm bound for all coordinates at all positive matrix sizes. -/\ndef bluhmMatrixBounded {g d : ℕ} (A : Fin g → BluhmSquareMatrix d ℝ) : Prop :=\n  ∃ R : ℝ, 0 ≤ R ∧\n    ∀ (n : ℕ), 0 < n → ∀ X ∈ bluhmMatrixLevel A n, ∀ i : Fin g,\n      ((R : ℂ) • (1 : BluhmSquareMatrix n ℂ) - X i).PosSemidef ∧\n      ((R : ℂ) • (1 : BluhmSquareMatrix n ℂ) + X i).PosSemidef\n\n/-- The product V*V for a row V from a matrix convex combination of scalar points. -/\nnoncomputable def bluhmRowGram {n : ℕ} (v : Fin n → ℂ) : BluhmSquareMatrix n ℂ :=\n  fun p q => star (v p) * v q\n\n/-- Definition 2.1 applied to a set at level one, followed by scalar dilation. -/\nnoncomputable def bluhmScaledMinimalLevel {g : ℕ}\n    (C : Set (Fin g → ℝ)) (γ : ℝ) (n : ℕ) :\n    Set (Fin g → BluhmSquareMatrix n ℂ) :=\n  {X | ∃ (m : ℕ) (x : Fin m → Fin g → ℝ) (v : Fin m → Fin n → ℂ),\n    0 < m ∧ (∀ k, x k ∈ C) ∧\n    (∑ k : Fin m, bluhmRowGram (v k)) = 1 ∧\n    ∀ i : Fin g,\n      X i = (γ : ℂ) • (∑ k : Fin m, (x k i : ℂ) • bluhmRowGram (v k))}\n\n/-- Bluhm, Evert, Klep, Magron and Nechita, Question 3.15, first question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (g d : ℕ), 0 < g → 0 < d →\n    ∀ (A : Fin g → BluhmSquareMatrix d ℝ),\n      (∀ i, (A i).transpose = A i) →\n      bluhmMatrixBounded A →\n      ∀ γ : ℝ, 0 ≤ γ →\n        bluhmMatrixLevel A (2 ^ (g - 1)) ⊆\n          bluhmScaledMinimalLevel (bluhmScalarLevel A) γ (2 ^ (g - 1)) →\n        ∀ n : ℕ, 0 < n →\n          bluhmMatrixLevel A n ⊆ bluhmScaledMinimalLevel (bluhmScalarLevel A) γ n\n",
+    "state": "preparing",
+    "target_digest": "7092742555cf52c4b4ac83ba25ba94aca9b6af95d0ca074fa7c38fd79aa6bf5c"
+  },
+  "target_id": "proposition"
+}

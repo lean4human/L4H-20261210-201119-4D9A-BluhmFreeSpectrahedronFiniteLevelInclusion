@@ -24,6 +24,30 @@
           "value": "若答案为肯定，则验证所有矩阵尺寸上的包含关系，只需检验一个由矩阵束的变量数决定的尺寸。"
         }
       },
+      "review": {
+        "boundary_cases": "One variable gives test size one. The monic pencil has small nonzero feasible tuples at every positive size, so a zero dilation cannot satisfy the tested inclusion. Semidefinite boundary points and equality in subset inclusion are admitted.",
+        "correspondence": {
+          "conclusion": "Every positive matrix level of the pencil is included in the same level of the same dilated minimal matrix convex hull.",
+          "correspondence": "Matrix.of places the coefficient-times-test-matrix entries in the square matrix type. The resulting tensor sum, real scalar level, uniform norm bound and normalized complex row representations express the paper definitions.",
+          "definitions": "Definition 2.4 gives the monic tensor pencil. Definition 2.1, equation (8), and Section 2.2.4 give the minimal matrix convex hull via normalized complex rows from the scalar level.",
+          "hypotheses": "The statement quantifies positive variable count and coefficient size, a real symmetric defining tuple, boundedness of the graded pencil, and a fixed nonnegative real dilation. The assumed inclusion is at the single size specified in Question 3.15.",
+          "reviewer": "site-review-uPpiFLwNTXGSLWhk8GjVSdCvWV1xPy8LuRd3vrUfLBE",
+          "scope": "The first question is the proposed implication on general bounded pencils. The separately posed second question on pages 20 and 21 adds a free-simplex product and computes the test size from its factor count.",
+          "source_statement": "Section 3.3.1, page 20, Question 3.15, first question, asks whether inclusion at a single size implies inclusion at every size. The tested size is two raised to the power given by the number of variables minus one."
+        },
+        "dependencies": "The mathematical dependencies are the paper definitions of matrix convex hull, free spectrahedron, graded inclusion and minimal matrix convex set, with the dilation convention in Section 3.3. The frozen code imports Mathlib. The repository CI checks elaboration of the replacement.",
+        "domains": "The coefficients are real symmetric matrices of a common positive size. The tested tuples are complex Hermitian as in Propositions 3.12 and 3.13. The scalar level identifies size-one Hermitian entries with real numbers.",
+        "evidence": {
+          "audit_sha256": "2a02bbd7ee359936aa17de6c3d9038e7dcaf44d5b49dcf7b22a127ec3b5c9939",
+          "owner_pull_request": 2,
+          "proposal_sha256": "8f0e9025ff25e66253dd657e6209752b3e24f782c75d2e21c0a8a29fb2f13fb6"
+        },
+        "nonvacuity": "The one-variable pencil with coefficient diag(1, −1) is bounded at every level. At dilation one it passes the size-one test because its scalar interval equals the first level of the minimal hull.",
+        "preparer": "site-publication-46b161bdd7ba2091d45736f66bf06414b2533608",
+        "reviewer": "site-review-uPpiFLwNTXGSLWhk8GjVSdCvWV1xPy8LuRd3vrUfLBE",
+        "source_sha256": "d1c2156f5af740d4f148bc0fcd6bdcde1f863e7d4a602d786146c569efad0929",
+        "target_digest": "7092742555cf52c4b4ac83ba25ba94aca9b6af95d0ca074fa7c38fd79aa6bf5c"
+      },
       "source": {
         "authors": [
           "Andreas Bluhm",
@@ -38,7 +62,7 @@
         "revision": "46b161bdd7ba2091d45736f66bf06414b2533608",
         "sha256": "d1c2156f5af740d4f148bc0fcd6bdcde1f863e7d4a602d786146c569efad0929"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7092742555cf52c4b4ac83ba25ba94aca9b6af95d0ca074fa7c38fd79aa6bf5c"
     }
   }
